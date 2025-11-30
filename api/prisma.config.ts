@@ -8,6 +8,7 @@ export default defineConfig({
   migrations: {
     path: "prisma/migrations",
   },
+  engine: "classic", // ← これを追加（安定していて初心者向け）
   datasource: {
     url: env("DATABASE_URL"),
   },
