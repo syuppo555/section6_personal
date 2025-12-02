@@ -14,25 +14,31 @@ export default function ContactPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // 送信中表示
-    setStatus("送信中...");
+    try {
+      // 送信中表示
+      setStatus("送信中...");
 
-    // Fetch API を使ってバックエンドにデータを送る
-    const res = await fetch("/api/contact", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ name, email, message }),
-    });
+      // Fetch API を使ってバックエンドにデータを送る
+      const res = await fetch("http://localhost:3001/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ name, email, message }),
+      });
 
-    if (res.ok) {
-      setStatus("送信が完了しました！");
-      setName("");
-      setEmail("");
-      setMessage("");
-    } else {
-      setStatus("送信に失敗しました。");
+      if (res.ok) {
+        setStatus("送信が完了しました！");
+        setName("");
+        setEmail("");
+        setMessage("");
+      } else {
+        const data = await res.json();
+        setStatus(`送信に失敗しました: ${data?.error || res.statusText}`);
+      }
+    } catch (err) {
+      console.error(err);
+      setStatus("送信エラーが発生しました。サーバーが動作しているか確認してください。");
     }
   };
 

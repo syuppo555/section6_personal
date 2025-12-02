@@ -3,8 +3,7 @@ dotenv.config();
 
 import express from "express";
 import cors from "cors";
-import { PrismaClient } from "@prisma/client";
-
+import { PrismaClient } from "../generated/prisma";
 const app = express();
 const port = Number(process.env.PORT) || 4000;
 

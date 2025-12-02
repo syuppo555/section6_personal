@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 46, "column": 0}, "map": {"version":3,"sources":["file:///C:/dev/section6/my_portfolio/client/app/api/contact/route.ts"],"sourcesContent":["import { NextResponse } from \"next/server\";\r\n\r\nexport async function POST(request: Request) {\r\n  const { name, email, message } = await request.json();\r\n\r\n  console.log(\"受信したデータ:\", { name, email, message });\r\n\r\n  // ここでメール送信やDB登録などを行う\r\n  // 例: sendEmail(name, email, message)\r\n  // 例: saveToDatabase(name, email, message)\r\n\r\n  return NextResponse.json({ message: \"success\" }, { status: 200 });\r\n}\r\n"],"names":[],"mappings":";;;;AAAA;;AAEO,eAAe,KAAK,OAAgB;IACzC,MAAM,EAAE,IAAI,EAAE,KAAK,EAAE,OAAO,EAAE,GAAG,MAAM,QAAQ,IAAI;IAEnD,QAAQ,GAAG,CAAC,YAAY;QAAE;QAAM;QAAO;IAAQ;IAE/C,qBAAqB;IACrB,qCAAqC;IACrC,0CAA0C;IAE1C,OAAO,gJAAY,CAAC,IAAI,CAAC;QAAE,SAAS;IAAU,GAAG;QAAE,QAAQ;IAAI;AACjE"}}]
+}
