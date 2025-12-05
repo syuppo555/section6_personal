@@ -42,6 +42,36 @@ app.post("/contact", async (req, res) => {
   }
 });
 
+
+// ======================================
+// ★ ここに追加 → 管理者ログイン API
+// ======================================
+app.post("/admin/login", async (req, res) => {
+  const { username, password } = req.body;
+
+   // 入力チェック
+  if (!username || !password) {
+    return res.status(400).json({ error: "username と password は必須です。" });
+  }
+
+   // Prisma で管理者を検索
+  const admin = await prisma.admin.findUnique({
+    where: { username },
+  });
+
+   // 一致チェック
+  if (!admin || admin.password !== password) {
+    return res.status(401).json({ error: "ユーザー名 または パスワードが違います" });
+  }
+
+  // 本来は JWT を発行するが、まずは簡易版として token を返す
+  // 仮の固定トークン
+  const token = "sample-admin-token";
+
+  return res.json({ message: "ログイン成功", token });
+});
+// ======================================
+
 // --- サーバー起動 ---
 app.listen(port, () => {
   console.log(`Server running on http://localhost:${port}`);
